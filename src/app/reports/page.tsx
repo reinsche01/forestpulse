@@ -5,7 +5,6 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { Download, FileSpreadsheet, Filter } from "lucide-react";
 import { ActionStatusBadge, RiskBadge, formatClassName } from "@/components/StatusBadges";
-import { formatBytes } from "@/lib/green-metrics";
 import type { DetectionEventDTO, ForestZoneDTO } from "@/lib/types";
 
 export default function ReportsPage() {
@@ -42,9 +41,6 @@ export default function ReportsPage() {
     loadReport();
   }, [loadReport]);
 
-  const totalRaw = detections.reduce((acc, d) => acc + d.rawImageBytes, 0);
-  const totalTx = detections.reduce((acc, d) => acc + d.transmittedBytes, 0);
-  const totalCo2Saved = detections.reduce((acc, d) => acc + d.co2SavedGrams, 0);
   const confirmedIllegal = detections.filter(
     (d) => d.actionStatus === "CONFIRMED_ILLEGAL"
   ).length;
@@ -52,12 +48,10 @@ export default function ReportsPage() {
   const handleExportPDF = () => {
     const doc = new jsPDF({ orientation: "landscape" });
     doc.setFontSize(16);
-    doc.text("Laporan Pemantauan Hutan & Efisiensi Green AI — ForestPulse", 14, 16);
+    doc.text("Laporan Pemantauan Hutan — ForestPulse", 14, 16);
     doc.setFontSize(10);
     doc.text(
-      `Total Kejadian: ${detections.length} | Terkonfirmasi Ilegal: ${confirmedIllegal} | Hemat Data: ${formatBytes(
-        Math.max(0, totalRaw - totalTx)
-      )} | Emisi Dicegah: ${totalCo2Saved.toFixed(4)} g CO2e`,
+      `Total Kejadian: ${detections.length} | Terkonfirmasi Ilegal: ${confirmedIllegal}`,
       14,
       23
     );
@@ -70,8 +64,6 @@ export default function ReportsPage() {
       `${Math.round(d.confidence * 100)}%`,
       d.riskLevel,
       d.actionStatus,
-      `${formatBytes(d.rawImageBytes)} -> ${formatBytes(d.transmittedBytes)}`,
-      `${d.co2SavedGrams.toFixed(4)} g`,
     ]);
 
     autoTable(doc, {
@@ -84,8 +76,6 @@ export default function ReportsPage() {
           "Yakin",
           "Risiko",
           "Status",
-          "Efisiensi Data",
-          "CO2 Dicegah",
         ],
       ],
       body: rows,
@@ -106,9 +96,6 @@ export default function ReportsPage() {
       "Confidence",
       "Risiko",
       "Status",
-      "Raw_Bytes",
-      "Transmitted_Bytes",
-      "CO2_Saved_Grams",
       "Catatan",
     ].join(",");
 
@@ -121,9 +108,6 @@ export default function ReportsPage() {
         d.confidence,
         d.riskLevel,
         d.actionStatus,
-        d.rawImageBytes,
-        d.transmittedBytes,
-        d.co2SavedGrams,
         `"${(d.patrolNotes ?? "").replaceAll('"', '""')}"`,
       ].join(",")
     );

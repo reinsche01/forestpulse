@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Check, Plus, Trash2, Zap } from "lucide-react";
 import { ActionStatusBadge, RiskBadge, formatClassName } from "@/components/StatusBadges";
-import { formatBytes } from "@/lib/green-metrics";
 import type {
   ActionStatus,
   CameraNodeDTO,
@@ -27,7 +26,6 @@ export default function DataManagementPage() {
     code: "",
     name: "",
     areaHa: "250",
-    carbonStockPerHa: "190",
     latitude: "-2.25",
     longitude: "113.95",
     riskLevel: "LOW" as RiskLevel,
@@ -84,7 +82,6 @@ export default function DataManagementPage() {
         code: "",
         name: "",
         areaHa: "250",
-        carbonStockPerHa: "190",
         latitude: "-2.25",
         longitude: "113.95",
         riskLevel: "LOW",
@@ -208,24 +205,14 @@ export default function DataManagementPage() {
               onChange={(e) => setZoneForm({ ...zoneForm, name: e.target.value })}
               className="w-full rounded-xl border border-emerald-800 bg-forest-950 px-3 py-2 text-sm text-white"
             />
-            <div className="grid grid-cols-2 gap-2.5">
-              <input
-                required
-                type="number"
-                placeholder="Luas (Ha)"
-                value={zoneForm.areaHa}
-                onChange={(e) => setZoneForm({ ...zoneForm, areaHa: e.target.value })}
-                className="w-full rounded-xl border border-emerald-800 bg-forest-950 px-3 py-2 text-sm text-white"
-              />
-              <input
-                required
-                type="number"
-                placeholder="Karbon (ton/Ha)"
-                value={zoneForm.carbonStockPerHa}
-                onChange={(e) => setZoneForm({ ...zoneForm, carbonStockPerHa: e.target.value })}
-                className="w-full rounded-xl border border-emerald-800 bg-forest-950 px-3 py-2 text-sm text-white"
-              />
-            </div>
+            <input
+              required
+              type="number"
+              placeholder="Luas (Ha)"
+              value={zoneForm.areaHa}
+              onChange={(e) => setZoneForm({ ...zoneForm, areaHa: e.target.value })}
+              className="w-full rounded-xl border border-emerald-800 bg-forest-950 px-3 py-2 text-sm text-white"
+            />
             <div className="grid grid-cols-2 gap-2.5">
               <input
                 required
@@ -286,8 +273,7 @@ export default function DataManagementPage() {
                   </div>
                   <p className="text-xs text-emerald-100/70">{z.description ?? "-"}</p>
                   <p className="text-xs text-emerald-300/75">
-                    Luas: {z.areaHa} Ha • Stok Karbon: {z.carbonStockPerHa} ton/Ha • Koordinat:{" "}
-                    {z.latitude}, {z.longitude}
+                    Luas: {z.areaHa} Ha • Koordinat: {z.latitude}, {z.longitude}
                   </p>
                 </div>
                 <button
@@ -427,8 +413,7 @@ export default function DataManagementPage() {
                   <p className="text-xs text-emerald-100/75">{ev.recommendation}</p>
                   <p className="text-[11px] text-emerald-300/70">
                     {ev.node?.nodeCode} • {ev.node?.zone.name} • Keyakinan{" "}
-                    {Math.round(ev.confidence * 100)}% • Raw {formatBytes(ev.rawImageBytes)} →
-                    Kirim {formatBytes(ev.transmittedBytes)} ({ev.co2SavedGrams} g CO₂e dihemat)
+                    {Math.round(ev.confidence * 100)}%
                   </p>
                   {ev.patrolNotes && (
                     <p className="text-xs text-sky-300">Catatan petugas: {ev.patrolNotes}</p>

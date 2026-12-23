@@ -191,7 +191,7 @@ export default function DashboardPage() {
                 <div>
                   <h2 className="text-base font-semibold text-white">Peta Sebaran Zona Hutan</h2>
                   <p className="text-xs text-emerald-200/65">
-                    Klik titik zona untuk melihat luas kawasan, stok karbon, dan jumlah node kamera
+                    Klik titik zona untuk melihat luas kawasan dan jumlah node kamera
                   </p>
                 </div>
                 <div className="hidden sm:flex items-center gap-3 text-[11px] text-emerald-100/70">

@@ -61,10 +61,11 @@ export default function DetectPage() {
     setProcessing(true);
     setError(null);
     setBatchMessage(null);
+    setResult(null);
+    setSavedEvent(null);
 
     try {
       const inference = await classifyImageAtEdge(selectedFile);
-      setResult(inference);
 
       const res = await fetch("/api/detections", {
         method: "POST",
@@ -82,6 +83,7 @@ export default function DetectPage() {
 
       const saved = await res.json();
       if (!res.ok) throw new Error(saved.error ?? "Gagal menyimpan hasil deteksi");
+      setResult(inference);
       setSavedEvent(saved);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal memproses gambar");
@@ -289,8 +291,7 @@ export default function DetectPage() {
                       Ancaman Terdeteksi: {formatClassName(result.predictedClass)}
                     </p>
                     <p className="text-xs text-rose-100/85 mt-1">
-                      {savedEvent?.recommendation ??
-                        "Foto dikompresi menjadi thumbnail ringan sebelum dikirim ke pusat patroli."}
+                      {savedEvent?.recommendation}
                     </p>
                   </div>
                 </div>

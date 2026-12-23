@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const { code, name, areaHa, carbonStockPerHa, latitude, longitude, riskLevel, description } =
       body;
 
-    if (!code || !name || areaHa == null || carbonStockPerHa == null) {
+    if (!code || !name || areaHa == null) {
       return NextResponse.json({ error: "Field wajib belum lengkap" }, { status: 400 });
     }
 
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
         code: String(code).trim().toUpperCase(),
         name: String(name).trim(),
         area_ha: Number(areaHa),
-        carbon_stock_per_ha: Number(carbonStockPerHa),
+        carbon_stock_per_ha: Number(carbonStockPerHa ?? 180),
         latitude: Number(latitude ?? -2.3),
         longitude: Number(longitude ?? 113.9),
         risk_level: riskLevel ?? "LOW",

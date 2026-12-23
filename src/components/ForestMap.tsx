@@ -76,7 +76,6 @@ export default function ForestMap({ zones }: ForestMapProps) {
           <strong>${zone.code} — ${zone.name}</strong><br/>
           Status Risiko: <b>${zone.riskLevel}</b><br/>
           Luas: ${zone.areaHa} Ha<br/>
-          Stok Karbon: ${(zone.areaHa * zone.carbonStockPerHa).toLocaleString("id-ID")} ton CO₂e<br/>
           Node Kamera: ${zone._count?.nodes ?? 0} unit
         </div>`
       );
